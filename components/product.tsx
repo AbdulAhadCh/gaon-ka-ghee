@@ -25,7 +25,7 @@ export function Product() {
           <div className="relative aspect-square rounded-2xl overflow-hidden bg-background shadow-soft">
             <Image
               src="https://3c8b656c04534de989b256d257dcaf2c.cdn.bubble.io/f1784150637694x351586134634534800/ChatGPT%20Image%20Jul%2016%2C%202026%2C%2002_19_23%20AM.png?_gl=1*ffnsoz*_gcl_au*MTYwNjgyMTMuMTc4MDQ0MTE0NA..*_ga*NzA3MzA2NTY5LjE3Njc3MzgzMDQ.*_ga_BFPVR2DEE2*czE3ODQxMTI2ODQkbzEyMCRnMSR0MTc4NDEzOTE5NyRqMzUkbDAkaDA."
-              alt="Gaon Ka Ghee premium jar"
+              alt="Ghar Ka Ghee premium jar"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
@@ -36,7 +36,7 @@ export function Product() {
         <FadeIn delay={0.1}>
           <p className="eyebrow mb-4">The Product</p>
           <h2 className="text-4xl md:text-5xl mb-4 text-balance">
-            Gaon Ka Ghee Jar
+            Ghar Ka Ghee Jar
           </h2>
           <p className="text-muted leading-relaxed max-w-md mb-8">
             Packed fresh into a leak-proof, food-grade jar. Every batch is

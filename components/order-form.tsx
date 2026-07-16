@@ -12,14 +12,8 @@ import emailjs from "@emailjs/browser";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from "@/components/ui/select";
 import { FadeIn } from "@/components/fade-in";
+import { OrderConfirmation } from "@/components/order-confirmation";
 import type { OrderFormData } from "@/types";
 
 const orderSchema = z.object({
@@ -30,6 +24,9 @@ const orderSchema = z.object({
     .regex(/^[0-9+\-\s]+$/, "Digits only, please"),
   city: z.string().min(2, "Please enter your city"),
   address: z.string().min(10, "Please share your complete address"),
+  paymentType: z.enum(["cod", "advance"], {
+    required_error: "Please choose a payment option",
+  }),
   size: z.enum(["500g", "1000g", "3kg+"], {
     required_error: "Please select a size",
   }),
@@ -56,6 +53,7 @@ type OrderSchema = z.infer<typeof orderSchema>;
  */
 export function OrderForm() {
   const [submitting, setSubmitting] = useState(false);
+  const [confirmationOpen, setConfirmationOpen] = useState(false);
 
   const {
     register,
@@ -66,7 +64,7 @@ export function OrderForm() {
     formState: { errors },
   } = useForm<OrderSchema>({
     resolver: zodResolver(orderSchemaWithBulk),
-    defaultValues: { size: "1000g", quantity: 1 },
+    defaultValues: { paymentType: "cod", size: "1000g", quantity: 1 },
   });
   const sizeValue = watch("size");
   const quantityValue = Number(watch("quantity") ?? 1);
@@ -90,6 +88,7 @@ export function OrderForm() {
         phone: data.phone,
         city: data.city,
         address: data.address,
+        paymentType: data.paymentType,
         size: data.size,
         quantity: data.quantity,
         total,
@@ -101,6 +100,7 @@ export function OrderForm() {
         description: `Thank you, ${data.name}. We'll call you shortly to confirm.`,
       });
       reset();
+      setConfirmationOpen(true);
     } catch (err) {
       console.error(err);
       toast.error("Something went wrong. Please try again.");
@@ -175,64 +175,120 @@ export function OrderForm() {
 
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <Label htmlFor="size">Product Size</Label>
+                <Label>Payment Option</Label>
+                <Controller
+                  control={control}
+                  name="paymentType"
+                  render={({ field }) => (
+                    <div className="flex flex-wrap gap-3">
+                      {[
+                        { value: "cod", label: "Cash on Delivery" },
+                        { value: "advance", label: "Advance Payment" },
+                      ].map((option) => (
+                        <button
+                          key={option.value}
+                          type="button"
+                          className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+                            field.value === option.value
+                              ? "border-primary bg-primary text-white"
+                              : "border-border bg-surface text-ink"
+                          }`}
+                          onClick={() => field.onChange(option.value)}
+                        >
+                          {option.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                />
+                {errors.paymentType && (
+                  <p className="text-xs text-red-600 mt-1.5">
+                    {errors.paymentType.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <Label>Product Size</Label>
                 <Controller
                   control={control}
                   name="size"
                   render={({ field }) => (
-                    <>
-                      <Select defaultValue={field.value} onValueChange={field.onChange}>
-                        <SelectTrigger id="size">
-                          <SelectValue placeholder="Select size" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="500g">500g</SelectItem>
-                          <SelectItem value="1000g">1000g</SelectItem>
-                          <SelectItem value="3kg+">3kg+ (Bulk rate)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="ml-3"
-                        onClick={() => field.onChange("3kg+")}
-                      >
-                        Bulk (over 3kg) - Rs 3,500/kg
-                      </Button>
-                    </>
+                    <div className="flex flex-wrap gap-3">
+                      {[
+                        { value: "500g", label: "500g" },
+                        { value: "1000g", label: "1kg" },
+                        { value: "3kg+", label: "3kg+" },
+                      ].map((option) => (
+                        <button
+                          key={option.value}
+                          type="button"
+                          className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+                            field.value === option.value
+                              ? "border-primary bg-primary text-white"
+                              : "border-border bg-surface text-ink"
+                          }`}
+                          onClick={() => field.onChange(option.value)}
+                        >
+                          {option.label}
+                        </button>
+                      ))}
+                    </div>
                   )}
                 />
+                {errors.size && (
+                  <p className="text-xs text-red-600 mt-1.5">
+                    {errors.size.message}
+                  </p>
+                )}
               </div>
 
               <div>
-                <Label htmlFor="quantity">Quantity</Label>
-                <Input
-                  id="quantity"
-                  type="number"
-                  min={sizeValue === "3kg+" ? 3 : 1}
-                  max={100}
-                  {...register("quantity")}
+                <Label>Quantity</Label>
+                <Controller
+                  control={control}
+                  name="quantity"
+                  render={({ field }) => (
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        className="rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-ink"
+                        onClick={() => field.onChange(Math.max(field.value - 1, sizeValue === "3kg+" ? 3 : 1))}
+                      >
+                        -
+                      </button>
+                      <span className="min-w-[3rem] text-center text-lg font-semibold">{field.value}</span>
+                      <button
+                        type="button"
+                        className="rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-ink"
+                        onClick={() => field.onChange(Math.min(field.value + 1, 100))}
+                      >
+                        +
+                      </button>
+                    </div>
+                  )}
                 />
                 {errors.quantity && (
                   <p className="text-xs text-red-600 mt-1.5">
                     {errors.quantity.message}
                   </p>
                 )}
-                {/* Price summary */}
-                <div className="mt-3 text-sm text-muted">
-                  {(() => {
-                    const unitPrice = sizeValue === "500g" ? 1999 : sizeValue === "1000g" ? 3999 : 3500;
-                    const unitLabel = sizeValue === "500g" ? "per 500g" : "per kg";
-                    const total = unitPrice * quantityValue;
-                    return (
-                      <div>
-                        <div>Price: <strong>₨ {unitPrice.toLocaleString()}</strong> <span className="text-muted">{unitLabel}</span></div>
-                        <div>Total: <strong>₨ {total.toLocaleString()}</strong></div>
-                      </div>
-                    );
-                  })()}
-                </div>
               </div>
+            </div>
+
+            <div className="mt-3 text-sm text-muted">
+              {(() => {
+                const unitPrice = sizeValue === "500g" ? 1999 : sizeValue === "1000g" ? 3999 : 3500;
+                const unitLabel = sizeValue === "500g" ? "per 500g" : "per kg";
+                const total = unitPrice * quantityValue;
+                return (
+                  <div>
+                    <div>Price: <strong>₨ {unitPrice.toLocaleString()}</strong> <span className="text-muted">{unitLabel}</span></div>
+                    <div>Total: <strong>₨ {total.toLocaleString()}</strong></div>
+                    <div>Payment: <strong>{watch("paymentType") === "cod" ? "Cash on Delivery" : "Advance Payment"}</strong></div>
+                  </div>
+                );
+              })()}
             </div>
 
             <Button
@@ -253,6 +309,10 @@ export function OrderForm() {
               )}
             </Button>
           </form>
+          <OrderConfirmation
+            open={confirmationOpen}
+            onClose={() => setConfirmationOpen(false)}
+          />
         </FadeIn>
       </div>
     </section>

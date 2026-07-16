@@ -16,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Gaon Ka Ghee — Pure Bilona Desi Ghee",
+  title: "Ghar Ka Ghee — Pure Bilona Desi Ghee",
   description:
     "Pure Bilona Desi Ghee, made the traditional way in trusted village homes across Pakistan. No preservatives. Nationwide delivery.",
   keywords: [
@@ -24,10 +24,10 @@ export const metadata: Metadata = {
     "bilona ghee",
     "pure ghee pakistan",
     "organic ghee",
-    "gaon ka ghee",
+    "ghar ka ghee",
   ],
   openGraph: {
-    title: "Gaon Ka Ghee — Pure Bilona Desi Ghee",
+    title: "Ghar Ka Ghee — Pure Bilona Desi Ghee",
     description:
       "From trusted village homes to your table. 100% natural, hand-churned Bilona ghee.",
     type: "website",

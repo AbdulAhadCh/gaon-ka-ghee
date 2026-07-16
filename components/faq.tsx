@@ -36,7 +36,7 @@ const FAQS: FaqItem[] = [
     id: "f5",
     question: "What is the shelf life?",
     answer:
-      "Gaon Ka Ghee stays fresh for up to 12 months from the date of packaging when stored properly, thanks to the natural preservation of the Bilona process.",
+      "Ghar Ka Ghee stays fresh for up to 12 months from the date of packaging when stored properly, thanks to the natural preservation of the Bilona process.",
   },
 ];
 

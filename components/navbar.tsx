@@ -39,7 +39,7 @@ export function Navbar() {
         <a href="#home" className="flex items-center">
           <Image
             src="https://3c8b656c04534de989b256d257dcaf2c.cdn.bubble.io/f1783976845041x638645620243378200/ChatGPT%20Image%20Jul%2014%2C%202026%2C%2002_07_04%20AM.png?_gl=1*sckowr*_gcl_au*MTYwNjgyMTMuMTc4MDQ0MTE0NA..*_ga*NzA3MzA2NTY5LjE3Njc3MzgzMDQ.*_ga_BFPVR2DEE2*czE3ODM5NjY0MjckbzExOCRnMSR0MTc4Mzk3NTI0OSRqNTEkbDAkaDA."
-            alt="Gaon Ka Ghee"
+            alt="Ghar Ka Ghee"
             width={180}
             height={180}
             priority

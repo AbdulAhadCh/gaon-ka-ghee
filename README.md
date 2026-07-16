@@ -1,4 +1,4 @@
-# Gaon Ka Ghee — Landing Page
+# Ghar Ka Ghee — Landing Page
 
 A premium, single-product landing page for a Pakistani Bilona Desi Ghee
 brand, built with Next.js 15 (App Router), TypeScript, Tailwind CSS, Framer

@@ -43,7 +43,7 @@ export function OurStory() {
               The Traditional Bilona Process
             </h2>
             <p className="text-muted leading-relaxed max-w-lg mb-12">
-              Gaon Ka Ghee began with a simple belief — that ghee should taste
+              Ghar Ka Ghee began with a simple belief — that ghee should taste
               the way it did in our grandmothers&apos; kitchens. No factories,
               no machines. Just patient hands, clay pots, and time.
             </p>

@@ -5,6 +5,7 @@ export interface OrderFormData {
   phone: string;
   city: string;
   address: string;
+  paymentType: "cod" | "advance";
   size: ProductSize;
   quantity: number;
 }

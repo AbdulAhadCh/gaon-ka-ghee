@@ -14,8 +14,10 @@ import "swiper/css/pagination";
 const SLIDES = [
   {
     id: "jar",
-    image:
+    desktopImage:
       "https://3c8b656c04534de989b256d257dcaf2c.cdn.bubble.io/f1784139382305x397203841963243970/ChatGPT%20Image%20Jul%2015%2C%202026%2C%2011_16_10%20PM.png?_gl=1*1rqlai*_gcl_au*MTYwNjgyMTMuMTc4MDQ0MTE0NA..*_ga*NzA3MzA2NTY5LjE3Njc3MzgzMDQ.*_ga_BFPVR2DEE2*czE3ODQxMTI2ODQkbzEyMCRnMSR0MTc4NDEzOTE5NyRqMzUkbDAkaDA.",
+    mobileImage:
+      "https://3c8b656c04534de989b256d257dcaf2c.cdn.bubble.io/f1784226888549x275840097394986800/ChatGPT%20Image%20Jul%2016%2C%202026%2C%2011_27_30%20PM.png?_gl=1*sbagru*_gcl_au*MTYwNjgyMTMuMTc4MDQ0MTE0NA..*_ga*NzA3MzA2NTY5LjE3Njc3MzgzMDQ.*_ga_BFPVR2DEE2*czE3ODQyMDU5MzEkbzEyMSRnMSR0MTc4NDIyNjk1OCRqNjAkbDAkaDA.",
     eyebrow: "Small Batch. Hand Churned.",
     headline: "Pure Bilona Desi Ghee",
     subtitle: "From trusted village homes to your table.",
@@ -23,8 +25,10 @@ const SLIDES = [
   },
   {
     id: "process",
-    image:
+    desktopImage:
       "https://3c8b656c04534de989b256d257dcaf2c.cdn.bubble.io/f1784139401896x650599175036716500/ChatGPT%20Image%20Jul%2015%2C%202026%2C%2011_15_33%20PM.png?_gl=1*sygk8q*_gcl_au*MTYwNjgyMTMuMTc4MDQ0MTE0NA..*_ga*NzA3MzA2NTY5LjE3Njc3MzgzMDQ.*_ga_BFPVR2DEE2*czE3ODQxMTI2ODQkbzEyMCRnMSR0MTc4NDEzOTE5NyRqMzUkbDAkaDA.",
+    mobileImage:
+      "https://3c8b656c04534de989b256d257dcaf2c.cdn.bubble.io/f1784231140896x240452333908480770/ChatGPT%20Image%20Jul%2016%2C%202026%2C%2011_23_56%20PM.png?_gl=1*sbagru*_gcl_au*MTYwNjgyMTMuMTc4MDQ0MTE0NA..*_ga*NzA3MzA2NTY5LjE3Njc3MzgzMDQ.*_ga_BFPVR2DEE2*czE3ODQyMDU5MzEkbzEyMSRnMSR0MTc4NDIyNjk1OCRqNjAkbDAkaDA.",
     eyebrow: "Handcrafted Process",
     headline: "Stone-Pressed Churning for Rich Flavor",
     subtitle: "Slow, time-honored steps that preserve nutrients and aroma.",
@@ -32,8 +36,10 @@ const SLIDES = [
   },
   {
     id: "family",
-    image:
+    desktopImage:
       "http://3c8b656c04534de989b256d257dcaf2c.cdn.bubble.io/f1784139390895x792004535108110700/ChatGPT%20Image%20Jul%2015%2C%202026%2C%2011_15_39%20PM.png?_gl=1*1rqlai*_gcl_au*MTYwNjgyMTMuMTc4MDQ0MTE0NA..*_ga*NzA3MzA2NTY5LjE3Njc3MzgzMDQ.*_ga_BFPVR2DEE2*czE3ODQxMTI2ODQkbzEyMCRnMSR0MTc4NDEzOTE5NyRqMzUkbDAkaDA.",
+    mobileImage:
+      "https://3c8b656c04534de989b256d257dcaf2c.cdn.bubble.io/f1784231168433x304943850949763500/ChatGPT%20Image%20Jul%2016%2C%202026%2C%2006_58_34%20PM.png?_gl=1*sbagru*_gcl_au*MTYwNjgyMTMuMTc4MDQ0MTE0NA..*_ga*NzA3MzA2NTY5LjE3Njc3MzgzMDQ.*_ga_BFPVR2DEE2*czE3ODQyMDU5MzEkbzEyMSRnMSR0MTc4NDIyNjk1OCRqNjAkbDAkaDA.",
     eyebrow: "Generations of Care",
     headline: "From Our Village To Your Table",
     subtitle: "Crafted by families who share time-tested recipes and trust.",
@@ -57,14 +63,23 @@ export function HeroCarousel() {
           <SwiperSlide key={slide.id}>
             <div className="relative h-full w-full">
               <Image
-     src={slide.image}
-     alt={slide.headline}
-     fill
-     priority
-     quality={90}
-     sizes="100vw"
-     className="object-cover object-center"
-   />
+                src={slide.desktopImage}
+                alt={slide.headline}
+                fill
+                priority
+                quality={90}
+                sizes="100vw"
+                className="hidden md:block object-cover object-center"
+              />
+              <Image
+                src={slide.mobileImage}
+                alt={slide.headline}
+                fill
+                priority
+                quality={90}
+                sizes="100vw"
+                className="block md:hidden object-cover object-center"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/30 to-ink/10" />
 
               <div className="relative h-full container container-px flex flex-col justify-center">

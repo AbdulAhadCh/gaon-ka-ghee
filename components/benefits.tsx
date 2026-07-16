@@ -40,7 +40,7 @@ export function Benefits() {
     <section id="benefits" className="bg-background py-24 md:py-32">
       <div className="container container-px">
         <FadeIn className="max-w-xl mx-auto text-center mb-16">
-          <p className="eyebrow mb-4 justify-center flex">Why Gaon Ka Ghee</p>
+          <p className="eyebrow mb-4 justify-center flex">Why Ghar Ka Ghee</p>
           <h2 className="text-4xl md:text-5xl text-balance">
             Goodness In Every Golden Spoon
           </h2>

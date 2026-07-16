@@ -17,7 +17,7 @@ export function Footer() {
       <div className="container container-px pt-4 pb-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-background/15">
           <a href="#home" className="flex items-baseline gap-2">
-            <span className="font-display text-2xl text-background">Gaon</span>
+            <span className="font-display text-2xl text-background">Ghar</span>
             <span className="font-display text-2xl italic text-gold">
               Ka Ghee
             </span>
@@ -48,7 +48,7 @@ export function Footer() {
         </div>
 
         <p className="text-xs text-background/60 text-center pt-8">
-          © {new Date().getFullYear()} Gaon Ka Ghee. All rights reserved. Made
+          © {new Date().getFullYear()} Ghar Ka Ghee. All rights reserved. Made
           with love in Pakistan.
         </p>
       </div>

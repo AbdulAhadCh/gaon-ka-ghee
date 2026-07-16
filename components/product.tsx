@@ -10,6 +10,7 @@ import type { ProductSize } from "@/types";
 const PRICES: Record<ProductSize, number> = {
   "500g": 3200,
   "1000g": 5900,
+  "3kg+": 3500,
 };
 
 export function Product() {
